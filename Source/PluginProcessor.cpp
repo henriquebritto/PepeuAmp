@@ -57,8 +57,8 @@ void PepeuAmpProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 
     driveSmooth.reset (sampleRate, 0.03);
     outSmooth.reset (sampleRate, 0.03);
-    driveSmooth.setCurrentAndSetTargetValue (juce::Decibels::decibelsToGain (apvts.getRawParameterValue ("gain")->load()));
-    outSmooth.setCurrentAndSetTargetValue (juce::Decibels::decibelsToGain (apvts.getRawParameterValue ("output")->load()));
+    driveSmooth.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (apvts.getRawParameterValue ("gain")->load()));
+    outSmooth.setCurrentAndTargetValue (juce::Decibels::decibelsToGain (apvts.getRawParameterValue ("output")->load()));
 
     updateFilters();
 }
