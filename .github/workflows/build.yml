@@ -1,0 +1,23 @@
+name: Build VST3 (Windows)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Guardar plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: PepeuAmp-VST3
+          path: build/PepeuAmp_artefacts/Release/VST3/
